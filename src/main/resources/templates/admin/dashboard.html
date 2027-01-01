@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Admin Dashboard')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main>
+    <section class="page-header">
+        <div class="container">
+            <div class="page-header-inner">
+                <div>
+                    <h1>Admin Dashboard</h1>
+                    <p>Monitor Easy Riders fleet availability, active rentals, and who booked each car.</p>
+                </div>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <a th:href="@{/admin/cars/new}" class="btn btn-primary">+ Add New Car</a>
+                    <a th:href="@{/admin/bookings}" class="btn btn-dark">View All Bookings</a>
+                </div>
+            </div>
+            <div class="admin-subnav">
+                <a th:href="@{/admin/dashboard}" class="btn btn-dark btn-sm">Overview</a>
+                <a th:href="@{/admin/bookings}" class="btn btn-outline btn-sm">All Bookings &amp; Renters</a>
+                <a th:href="@{/admin/cars}" class="btn btn-outline btn-sm">Manage Cars</a>
+                <a th:href="@{/admin/users}" class="btn btn-outline btn-sm">Registered Customers</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="container" style="padding-top: 24px;">
+        <div th:replace="~{fragments/layout :: alerts}"></div>
+
+        <div class="kpi-grid">
+            <div class="kpi-card navy">
+                <div class="kpi-label">Total Fleet</div>
+                <div class="kpi-value" th:text="${totalCars}">0</div>
+                <div class="kpi-sub" th:text="${availableCars + ' currently available'}">0 available</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Total Bookings</div>
+                <div class="kpi-value" th:text="${totalBookings}">0</div>
+                <div class="kpi-sub" th:text="${activeBookings + ' confirmed · ' + completedBookings + ' completed'}">Stats</div>
+            </div>
+            <div class="kpi-card blue">
+                <div class="kpi-label">Registered Customers</div>
+                <div class="kpi-value" th:text="${totalCustomers}">0</div>
+                <div class="kpi-sub">Active customer accounts</div>
+            </div>
+            <div class="kpi-card green">
+                <div class="kpi-label">Total Revenue</div>
+                <div class="kpi-value" th:text="'$' + ${totalRevenue}">$0.00</div>
+                <div class="kpi-sub" th:text="${cancelledBookings + ' cancelled excluded'}">Excluding cancelled</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="section-header" style="margin-bottom:16px;">
+                <div>
+                    <h2 style="font-size:1.3rem;">Recent Car Bookings &amp; Customers</h2>
+                    <p>Quick view of who has booked which vehicle.</p>
+                </div>
+                <a th:href="@{/admin/bookings}" class="btn btn-outline btn-sm">See Full Report →</a>
+            </div>
+
+            <div class="table-wrap" th:if="${!recentBookings.isEmpty()}">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Ref</th>
+                        <th>Customer (Who Booked)</th>
+                        <th>Car Booked</th>
+                        <th>Dates</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="booking : ${recentBookings}">
+                        <td class="cell-primary" th:text="${booking.bookingReference}">ER-1001</td>
+                        <td>
+                            <div class="cell-primary" th:text="${booking.user.fullName}">Customer Name</div>
+                            <div class="cell-secondary" th:text="${booking.user.email + ' · ' + booking.user.phone}">Contact</div>
+                        </td>
+                        <td>
+                            <div class="cell-primary" th:text="${booking.car.displayName}">Car</div>
+                            <div class="cell-secondary" th:text="'Plate: ' + ${booking.car.licensePlate}">Plate</div>
+                        </td>
+                        <td>
+                            <span th:text="${booking.startDate + ' → ' + booking.endDate}">Dates</span>
+                            <div class="cell-secondary" th:text="${booking.totalDays + ' day(s)'}">Days</div>
+                        </td>
+                        <td class="cell-primary" th:text="'$' + ${booking.totalPrice}">$0.00</td>
+                        <td>
+                            <span class="badge"
+                                  th:classappend="${booking.status.name() == 'CONFIRMED'} ? ' badge-confirmed' : (${booking.status.name() == 'COMPLETED'} ? ' badge-completed' : ' badge-cancelled')"
+                                  th:text="${booking.status}">CONFIRMED</span>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="empty-state" th:if="${recentBookings.isEmpty()}">
+                <h3>No bookings recorded yet</h3>
+                <p>When customers book cars, their details will appear here instantly.</p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

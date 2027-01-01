@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head(${car.displayName})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main>
+    <section class="page-header">
+        <div class="container page-header-inner">
+            <div>
+                <a th:href="@{/cars}" class="cell-secondary" style="font-weight:600;">← Back to Fleet</a>
+                <h1 th:text="${car.displayName}">Car Display Name</h1>
+                <p th:text="${car.category + ' · ' + car.location + ' · Plate ' + car.licensePlate}">Specs</p>
+            </div>
+            <span class="badge"
+                  th:classappend="${car.available} ? ' badge-available' : ' badge-unavailable'"
+                  th:text="${car.available} ? 'Available for Booking' : 'Currently Unavailable'">Available</span>
+        </div>
+    </section>
+
+    <div class="container" style="padding-top: 26px;">
+        <div th:replace="~{fragments/layout :: alerts}"></div>
+
+        <div class="detail-grid">
+            <div>
+                <div class="detail-image">
+                    <img th:src="${car.imageUrl}" th:alt="${car.displayName}"/>
+                </div>
+
+                <div class="card">
+                    <h2>Vehicle Overview</h2>
+                    <p style="margin-top:8px; color:#475569;" th:text="${car.description != null ? car.description : 'Well-maintained vehicle inspected before every trip.'}">Description</p>
+
+                    <div class="specs-table">
+                        <div class="spec-box">
+                            <span>Category</span>
+                            <strong th:text="${car.category}">SUV</strong>
+                        </div>
+                        <div class="spec-box">
+                            <span>Transmission</span>
+                            <strong th:text="${car.transmission}">Automatic</strong>
+                        </div>
+                        <div class="spec-box">
+                            <span>Fuel Type</span>
+                            <strong th:text="${car.fuelType}">Petrol</strong>
+                        </div>
+                        <div class="spec-box">
+                            <span>Seats</span>
+                            <strong th:text="${car.seats + ' Passengers'}">5 Passengers</strong>
+                        </div>
+                        <div class="spec-box">
+                            <span>Pickup Hub</span>
+                            <strong th:text="${car.location}">Downtown Hub</strong>
+                        </div>
+                        <div class="spec-box">
+                            <span>License Plate</span>
+                            <strong th:text="${car.licensePlate}">ER-1001</strong>
+                        </div>
+                    </div>
+
+                    <div class="booked-slots">
+                        <h3>Reserved Date Windows</h3>
+                        <p class="cell-secondary" th:if="${upcomingBookings.isEmpty()}">
+                            No upcoming bookings yet — all future dates are open!
+                        </p>
+                        <div th:each="slot : ${upcomingBookings}" class="booked-slot-item">
+                            <span style="font-weight:600;" th:text="${slot.startDate + ' → ' + slot.endDate}">Dates</span>
+                            <span class="badge badge-neutral">Booked</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="card">
+                <div style="display:flex; align-items:baseline; justify-content:space-between; margin-bottom:14px;">
+                    <h2>Book This Car</h2>
+                    <div class="price-tag">
+                        <strong th:text="'$' + ${car.pricePerDay}">$68.00</strong>
+                        <span>/ day</span>
+                    </div>
+                </div>
+
+                <input type="hidden" id="pricePerDayValue" th:value="${car.pricePerDay}"/>
+
+                <div sec:authorize="isAnonymous()" class="alert alert-info" style="flex-direction:column; align-items:flex-start;">
+                    <strong>Sign in required to confirm a booking</strong>
+                    <span style="font-size:0.86rem;">Create an Easy Riders account or log in to reserve this vehicle.</span>
+                    <div style="display:flex; gap:8px; margin-top:6px;">
+                        <a th:href="@{/login}" class="btn btn-dark btn-sm">Login</a>
+                        <a th:href="@{/register}" class="btn btn-primary btn-sm">Register</a>
+                    </div>
+                </div>
+
+                <form th:if="${car.available}" th:action="@{/cars/{id}/book(id=${car.id})}"
+                      th:object="${bookingRequest}" method="post">
+                    <div class="form-group">
+                        <label class="form-label" for="startDate">Pickup Date</label>
+                        <input id="startDate" type="date" th:field="*{startDate}" th:attr="min=${today}" class="form-control" required/>
+                        <span class="field-error" th:if="${#fields.hasErrors('startDate')}" th:errors="*{startDate}"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="endDate">Return Date</label>
+                        <input id="endDate" type="date" th:field="*{endDate}" th:attr="min=${today}" class="form-control" required/>
+                        <span class="field-error" th:if="${#fields.hasErrors('endDate')}" th:errors="*{endDate}"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="pickupLocation">Pickup Location</label>
+                        <input id="pickupLocation" type="text" th:field="*{pickupLocation}" class="form-control" required/>
+                        <span class="field-error" th:if="${#fields.hasErrors('pickupLocation')}" th:errors="*{pickupLocation}"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="notes">Trip Notes (Optional)</label>
+                        <textarea id="notes" rows="2" th:field="*{notes}" class="form-control" placeholder="Child seat, late pickup, etc."></textarea>
+                    </div>
+
+                    <div class="price-summary">
+                        <div class="price-summary-row">
+                            <span>Daily Rate</span>
+                            <strong th:text="'$' + ${car.pricePerDay}">$68.00</strong>
+                        </div>
+                        <div class="price-summary-row">
+                            <span>Duration (inclusive)</span>
+                            <strong id="estimatedDays">3 days</strong>
+                        </div>
+                        <div class="price-summary-total">
+                            <span>Estimated Total</span>
+                            <span id="estimatedTotal">$0.00</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg btn-block" sec:authorize="isAuthenticated()">
+                        Confirm Booking
+                    </button>
+                    <a th:href="@{/login}" class="btn btn-primary btn-lg btn-block" sec:authorize="isAnonymous()">
+                        Login to Book Now
+                    </a>
+                </form>
+
+                <div th:if="${!car.available}" class="alert alert-danger">
+                    This vehicle is temporarily paused by the admin and cannot be booked right now.
+                </div>
+            </aside>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

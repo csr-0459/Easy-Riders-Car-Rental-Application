@@ -1,5 +1,7 @@
 # 🚗 Easy Riders — Car Rental Management System
 
+![CI](https://github.com/csr-0459/Easy-Riders-Car-Rental-Application/actions/workflows/ci.yml/badge.svg)
+
 A full-stack **Car Rental Service** web application built with **Java 21, Spring Boot 3.5, Spring Security 6, Spring Data JPA (Hibernate), Thymeleaf, and H2 / MySQL**.
 
 Customers can register accounts, browse and filter the vehicle fleet, check real-time date availability, book cars with live price calculation, and manage their reservations. Admins have a dedicated login portal and dashboard to manage the fleet, inspect registered customers, and see **exactly which user has booked each car**.
@@ -73,7 +75,12 @@ Open your browser at **http://localhost:8080**
   - Username: `sa` | Password: *(blank)*
 
 ### 2. Run with MySQL (Production Profile)
-Configure your credentials via environment variables or `src/main/resources/application-mysql.properties`:
+Optional SQL scripts for schema and fleet setup are maintained under [`database/`](database/README.md):
+```bash
+mysql -u root -p < database/schema-mysql.sql
+mysql -u root -p < database/sample-data-mysql.sql
+```
+Configure your credentials using environment variables (see `.env.example`) or `src/main/resources/application-mysql.properties`:
 ```bash
 mvn spring-boot:run -Dspring-boot.run.arguments="--spring.profiles.active=mysql"
 ```
@@ -88,6 +95,11 @@ mvn test
 ## 🏗️ Project Architecture
 
 ```text
+.github/workflows/ci.yml   # Automated GitHub Actions build & test CI
+database/
+├── README.md              # Database setup & maintenance guide (H2 & MySQL)
+├── schema-mysql.sql       # Version-controlled MySQL DDL schema
+└── sample-data-mysql.sql  # Sample fleet seed script
 src/main/java/com/easyriders/
 ├── config/          # Spring Security RBAC & startup data seeding
 ├── controller/      # MVC controllers (Home, Auth, Booking, Admin)

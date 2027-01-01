@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Register')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="auth-wrapper">
+    <div class="auth-card wide">
+        <div class="auth-header">
+            <span class="brand-mark" style="margin:0 auto;">ER</span>
+            <h1>Create Your Account</h1>
+            <p>Join Easy Riders to book cars quickly and manage your trips</p>
+        </div>
+
+        <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+        <form th:action="@{/register}" th:object="${registration}" method="post">
+            <div class="form-grid">
+                <div class="form-group full">
+                    <label class="form-label" for="fullName">Full Name</label>
+                    <input id="fullName" type="text" th:field="*{fullName}" class="form-control" placeholder="e.g. Priya Nair" required/>
+                    <span class="field-error" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></span>
+                </div>
+
+                <div class="form-group full">
+                    <label class="form-label" for="email">Email Address</label>
+                    <input id="email" type="email" th:field="*{email}" class="form-control" placeholder="priya@example.com" required/>
+                    <span class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="phone">Phone Number</label>
+                    <input id="phone" type="text" th:field="*{phone}" class="form-control" placeholder="+91 98765 43210" required/>
+                    <span class="field-error" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="licenseNumber">Driving License No.</label>
+                    <input id="licenseNumber" type="text" th:field="*{licenseNumber}" class="form-control" placeholder="DL-0420240012345" required/>
+                    <span class="field-error" th:if="${#fields.hasErrors('licenseNumber')}" th:errors="*{licenseNumber}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="password">Password</label>
+                    <input id="password" type="password" th:field="*{password}" class="form-control" placeholder="Min. 6 characters" required/>
+                    <span class="field-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="confirmPassword">Confirm Password</label>
+                    <input id="confirmPassword" type="password" th:field="*{confirmPassword}" class="form-control" placeholder="Re-enter password" required/>
+                    <span class="field-error" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"></span>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block">Create Account</button>
+        </form>
+
+        <div class="auth-footer">
+            Already have an account? <a th:href="@{/login}">Sign in here</a>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Browse Cars')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main>
+    <section class="page-header">
+        <div class="container page-header-inner">
+            <div>
+                <h1>Our Fleet</h1>
+                <p>Search and filter cars available across all Easy Riders pickup hubs.</p>
+            </div>
+            <span class="badge badge-neutral" th:text="${cars.size() + ' vehicle(s) found'}">0 vehicles</span>
+        </div>
+    </section>
+
+    <div class="container" style="padding-top: 24px;">
+        <div th:replace="~{fragments/layout :: alerts}"></div>
+
+        <form class="filter-bar" th:action="@{/cars}" method="get">
+            <div class="filter-grid">
+                <div class="form-group">
+                    <label class="form-label" for="keyword">Search</label>
+                    <input id="keyword" name="keyword" th:value="${keyword}" class="form-control" placeholder="Brand, model, hub..."/>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="category">Category</label>
+                    <select id="category" name="category" class="form-control">
+                        <option value="">All</option>
+                        <option th:each="cat : ${categories}" th:value="${cat}" th:text="${cat}" th:selected="${cat == category}">SUV</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="transmission">Transmission</label>
+                    <select id="transmission" name="transmission" class="form-control">
+                        <option value="">All</option>
+                        <option value="Automatic" th:selected="${transmission == 'Automatic'}">Automatic</option>
+                        <option value="Manual" th:selected="${transmission == 'Manual'}">Manual</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="fuelType">Fuel Type</label>
+                    <select id="fuelType" name="fuelType" class="form-control">
+                        <option value="">All</option>
+                        <option value="Petrol" th:selected="${fuelType == 'Petrol'}">Petrol</option>
+                        <option value="Diesel" th:selected="${fuelType == 'Diesel'}">Diesel</option>
+                        <option value="Electric" th:selected="${fuelType == 'Electric'}">Electric</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="filterStart">Pickup</label>
+                    <input id="filterStart" type="date" name="startDate" th:value="${startDate}" class="form-control"/>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="filterEnd">Return</label>
+                    <input id="filterEnd" type="date" name="endDate" th:value="${endDate}" class="form-control"/>
+                </div>
+                <div class="form-group" style="display:flex; gap:8px;">
+                    <button type="submit" class="btn btn-primary" style="flex:1;">Filter</button>
+                    <a th:href="@{/cars}" class="btn btn-outline">Reset</a>
+                </div>
+            </div>
+        </form>
+
+        <div class="car-grid" th:if="${!cars.isEmpty()}">
+            <article class="car-card" th:each="car : ${cars}">
+                <div class="car-image-wrap">
+                    <img th:src="${car.imageUrl}" th:alt="${car.displayName}"/>
+                    <span class="car-badge-top badge"
+                          th:classappend="${car.available} ? ' badge-available' : ' badge-unavailable'"
+                          th:text="${car.available} ? 'Available' : 'Unavailable'">Available</span>
+                </div>
+                <div class="car-body">
+                    <span class="car-category" th:text="${car.category}">SUV</span>
+                    <h3 class="car-title" th:text="${car.brand + ' ' + car.model}">Car Name</h3>
+                    <p class="cell-secondary" th:text="${car.year + ' · ' + car.location + ' · Plate: ' + car.licensePlate}">Details</p>
+                    <div class="car-meta">
+                        <span class="spec-chip" th:text="${car.transmission}">Automatic</span>
+                        <span class="spec-chip" th:text="${car.fuelType}">Petrol</span>
+                        <span class="spec-chip" th:text="${car.seats + ' Seats'}">5 Seats</span>
+                    </div>
+                    <div class="car-footer">
+                        <div class="price-tag">
+                            <strong th:text="'$' + ${car.pricePerDay}">$68.00</strong>
+                            <span>/ day</span>
+                        </div>
+                        <a th:href="@{/cars/{id}(id=${car.id})}" class="btn btn-primary btn-sm">
+                            <span th:text="${car.available} ? 'Book Now' : 'View Details'">Book Now</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <div class="card empty-state" th:if="${cars.isEmpty()}">
+            <h3>No vehicles matched your search</h3>
+            <p>Try clearing some filters or selecting different rental dates.</p>
+            <a th:href="@{/cars}" class="btn btn-primary">Show All Vehicles</a>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

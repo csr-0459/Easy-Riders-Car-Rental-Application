@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#172554"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="340" fill="url(#bg)"/>
+  <circle cx="110" cy="290" r="140" fill="#3b82f6" opacity="0.16"/>
+  <ellipse cx="320" cy="272" rx="228" ry="16" fill="#020617" opacity="0.55"/>
+  <path d="M98 220 L108 182 C114 166 130 158 158 154 L224 146 L278 106 C294 94 316 90 348 90 L424 92 C452 94 476 112 500 144 L536 164 C548 172 552 186 550 208 L544 228 L98 228 Z" fill="url(#body)"/>
+  <path d="M242 146 L284 114 C298 104 314 102 338 102 L370 102 L370 146 Z" fill="#0f172a" opacity="0.88"/>
+  <path d="M384 102 L424 104 C444 106 462 118 480 144 L384 146 Z" fill="#0f172a" opacity="0.88"/>
+  <path d="M108 202 L546 200" stroke="#93c5fd" stroke-width="3" opacity="0.7"/>
+  <rect x="98" y="182" width="24" height="12" rx="4" fill="#fef08a"/>
+  <rect x="528" y="176" width="22" height="11" rx="4" fill="#ef4444"/>
+  <rect x="334" y="162" width="22" height="5" rx="2.5" fill="#1e3a8a"/>
+  <rect x="424" y="162" width="22" height="5" rx="2.5" fill="#1e3a8a"/>
+  <circle cx="198" cy="232" r="39" fill="#0f172a"/>
+  <circle cx="198" cy="232" r="22" fill="#e2e8f0"/>
+  <circle cx="198" cy="232" r="9" fill="#334155"/>
+  <circle cx="456" cy="232" r="39" fill="#0f172a"/>
+  <circle cx="456" cy="232" r="22" fill="#e2e8f0"/>
+  <circle cx="456" cy="232" r="9" fill="#334155"/>
+  <text x="32" y="46" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#60a5fa">EASY RIDERS · SEDAN</text>
+</svg>

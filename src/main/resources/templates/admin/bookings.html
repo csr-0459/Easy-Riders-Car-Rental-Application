@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('All Bookings')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main>
+    <section class="page-header">
+        <div class="container">
+            <div class="page-header-inner">
+                <div>
+                    <h1>All Bookings &amp; Renters</h1>
+                    <p>See every booked car, customer contact details, license number, and rental schedule.</p>
+                </div>
+                <span class="badge badge-neutral" th:text="${bookings.size() + ' booking(s)'}">0 bookings</span>
+            </div>
+            <div class="admin-subnav">
+                <a th:href="@{/admin/dashboard}" class="btn btn-outline btn-sm">Overview</a>
+                <a th:href="@{/admin/bookings}" class="btn btn-dark btn-sm">All Bookings &amp; Renters</a>
+                <a th:href="@{/admin/cars}" class="btn btn-outline btn-sm">Manage Cars</a>
+                <a th:href="@{/admin/users}" class="btn btn-outline btn-sm">Registered Customers</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="container" style="padding-top: 24px;">
+        <div th:replace="~{fragments/layout :: alerts}"></div>
+
+        <form class="filter-bar" th:action="@{/admin/bookings}" method="get">
+            <div class="filter-grid">
+                <div class="form-group">
+                    <label class="form-label" for="keyword">Search Customer / Car / Ref</label>
+                    <input id="keyword" name="keyword" th:value="${keyword}" class="form-control" placeholder="Name, email, plate, ER-..."/>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="carId">Filter by Car</label>
+                    <select id="carId" name="carId" class="form-control">
+                        <option value="">All Vehicles</option>
+                        <option th:each="car : ${cars}" th:value="${car.id}" th:text="${car.displayName + ' (' + car.licensePlate + ')'}"
+                                th:selected="${car.id == selectedCarId}">Car</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="status">Booking Status</label>
+                    <select id="status" name="status" class="form-control">
+                        <option value="">All Statuses</option>
+                        <option th:each="st : ${statuses}" th:value="${st}" th:text="${st}"
+                                th:selected="${st == selectedStatus}">Status</option>
+                    </select>
+                </div>
+                <div class="form-group" style="display:flex; gap:8px;">
+                    <button type="submit" class="btn btn-primary" style="flex:1;">Apply</button>
+                    <a th:href="@{/admin/bookings}" class="btn btn-outline">Reset</a>
+                </div>
+            </div>
+        </form>
+
+        <div class="card">
+            <div class="table-wrap" th:if="${!bookings.isEmpty()}">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Reference</th>
+                        <th>Booked By (Customer)</th>
+                        <th>Car Booked</th>
+                        <th>Schedule</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Update Status</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="booking : ${bookings}">
+                        <td>
+                            <div class="cell-primary" th:text="${booking.bookingReference}">ER-1234</div>
+                            <div class="cell-secondary" th:text="${#temporals.format(booking.createdAt, 'dd MMM yyyy HH:mm')}">Date</div>
+                        </td>
+                        <td>
+                            <div class="cell-primary" th:text="${booking.user.fullName}">Name</div>
+                            <div class="cell-secondary" th:text="${booking.user.email}">Email</div>
+                            <div class="cell-secondary" th:text="${booking.user.phone + ' · DL: ' + booking.user.licenseNumber}">Phone</div>
+                        </td>
+                        <td>
+                            <div class="cell-primary" th:text="${booking.car.displayName}">Car</div>
+                            <div class="cell-secondary" th:text="${booking.car.licensePlate + ' · ' + booking.pickupLocation}">Plate</div>
+                            <div class="cell-secondary" th:if="${booking.notes != null and !booking.notes.isBlank()}"
+                                 th:text="'Note: ' + ${booking.notes}">Note</div>
+                        </td>
+                        <td>
+                            <div th:text="${booking.startDate + ' → ' + booking.endDate}">Dates</div>
+                            <div class="cell-secondary" th:text="${booking.totalDays + ' day(s)'}">Days</div>
+                        </td>
+                        <td class="cell-primary" th:text="'$' + ${booking.totalPrice}">$0.00</td>
+                        <td>
+                            <span class="badge"
+                                  th:classappend="${booking.status.name() == 'CONFIRMED'} ? ' badge-confirmed' : (${booking.status.name() == 'COMPLETED'} ? ' badge-completed' : ' badge-cancelled')"
+                                  th:text="${booking.status}">CONFIRMED</span>
+                        </td>
+                        <td>
+                            <form th:action="@{/admin/bookings/{id}/status(id=${booking.id})}" method="post" class="actions-inline">
+                                <select name="status" class="status-select">
+                                    <option th:each="st : ${statuses}" th:value="${st}" th:text="${st}"
+                                            th:selected="${st == booking.status}">CONFIRMED</option>
+                                </select>
+                                <button type="submit" class="btn btn-dark btn-sm">Save</button>
+                            </form>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="empty-state" th:if="${bookings.isEmpty()}">
+                <h3>No matching bookings found</h3>
+                <p>Adjust your search filters or wait for new customer reservations.</p>
+                <a th:href="@{/admin/bookings}" class="btn btn-outline">Show All Bookings</a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

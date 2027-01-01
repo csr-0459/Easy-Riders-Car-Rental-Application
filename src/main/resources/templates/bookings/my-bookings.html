@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('My Bookings')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main>
+    <section class="page-header">
+        <div class="container page-header-inner">
+            <div>
+                <h1>My Bookings</h1>
+                <p>Track all your Easy Riders reservations, pickup details, and trip status.</p>
+            </div>
+            <a th:href="@{/cars}" class="btn btn-primary">Book Another Car</a>
+        </div>
+    </section>
+
+    <div class="container" style="padding-top: 24px;">
+        <div th:replace="~{fragments/layout :: alerts}"></div>
+
+        <div class="card" th:if="${!bookings.isEmpty()}">
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Reference</th>
+                        <th>Vehicle</th>
+                        <th>Rental Dates</th>
+                        <th>Pickup Hub</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="booking : ${bookings}">
+                        <td>
+                            <span class="cell-primary" th:text="${booking.bookingReference}">ER-1234</span>
+                            <div class="cell-secondary" th:text="${#temporals.format(booking.createdAt, 'dd MMM yyyy')}">Date</div>
+                        </td>
+                        <td>
+                            <a th:href="@{/cars/{id}(id=${booking.car.id})}" class="cell-primary" th:text="${booking.car.displayName}">Car</a>
+                            <div class="cell-secondary" th:text="${booking.car.licensePlate + ' · ' + booking.car.category}">Plate</div>
+                        </td>
+                        <td>
+                            <span th:text="${booking.startDate + ' → ' + booking.endDate}">Dates</span>
+                            <div class="cell-secondary" th:text="${booking.totalDays + (booking.totalDays == 1 ? ' day' : ' days')}">3 days</div>
+                        </td>
+                        <td th:text="${booking.pickupLocation}">Hub</td>
+                        <td class="cell-primary" th:text="'$' + ${booking.totalPrice}">$200.00</td>
+                        <td>
+                            <span class="badge"
+                                  th:classappend="${booking.status.name() == 'CONFIRMED'} ? ' badge-confirmed' : (${booking.status.name() == 'COMPLETED'} ? ' badge-completed' : ' badge-cancelled')"
+                                  th:text="${booking.status}">CONFIRMED</span>
+                        </td>
+                        <td>
+                            <form th:if="${booking.status.name() == 'CONFIRMED'}"
+                                  th:action="@{/bookings/{id}/cancel(id=${booking.id})}"
+                                  method="post"
+                                  data-confirm="Cancel this booking?">
+                                <button type="submit" class="btn btn-danger btn-sm">Cancel</button>
+                            </form>
+                            <span th:if="${booking.status.name() != 'CONFIRMED'}" class="cell-secondary">—</span>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card empty-state" th:if="${bookings.isEmpty()}">
+            <h3>You have no bookings yet</h3>
+            <p>Browse the Easy Riders fleet and reserve your first ride in seconds.</p>
+            <a th:href="@{/cars}" class="btn btn-primary">Browse Available Cars</a>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

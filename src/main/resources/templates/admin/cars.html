@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Manage Cars')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main>
+    <section class="page-header">
+        <div class="container">
+            <div class="page-header-inner">
+                <div>
+                    <h1>Manage Fleet</h1>
+                    <p>Add, edit, toggle availability, or view booking history per car.</p>
+                </div>
+                <a th:href="@{/admin/cars/new}" class="btn btn-primary">+ Add New Car</a>
+            </div>
+            <div class="admin-subnav">
+                <a th:href="@{/admin/dashboard}" class="btn btn-outline btn-sm">Overview</a>
+                <a th:href="@{/admin/bookings}" class="btn btn-outline btn-sm">All Bookings &amp; Renters</a>
+                <a th:href="@{/admin/cars}" class="btn btn-dark btn-sm">Manage Cars</a>
+                <a th:href="@{/admin/users}" class="btn btn-outline btn-sm">Registered Customers</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="container" style="padding-top: 24px;">
+        <div th:replace="~{fragments/layout :: alerts}"></div>
+
+        <div class="card">
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Vehicle</th>
+                        <th>Specs</th>
+                        <th>Rate / Day</th>
+                        <th>Hub</th>
+                        <th>Bookings</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="car : ${cars}">
+                        <td>
+                            <div style="display:flex; align-items:center; gap:12px;">
+                                <img th:src="${car.imageUrl}" th:alt="${car.displayName}"
+                                     style="width:72px; height:42px; object-fit:cover; border-radius:6px;"/>
+                                <div>
+                                    <div class="cell-primary" th:text="${car.displayName}">Car</div>
+                                    <div class="cell-secondary" th:text="${car.licensePlate}">Plate</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div th:text="${car.category}">SUV</div>
+                            <div class="cell-secondary" th:text="${car.transmission + ' · ' + car.fuelType + ' · ' + car.seats + ' seats'}">Specs</div>
+                        </td>
+                        <td class="cell-primary" th:text="'$' + ${car.pricePerDay}">$68.00</td>
+                        <td th:text="${car.location}">Hub</td>
+                        <td>
+                            <a th:href="@{/admin/bookings(carId=${car.id})}" class="badge badge-neutral"
+                               th:text="${(bookingCounts.get(car.id) != null ? bookingCounts.get(car.id) : 0) + ' booked'}">0 booked</a>
+                        </td>
+                        <td>
+                            <span class="badge"
+                                  th:classappend="${car.available} ? ' badge-available' : ' badge-unavailable'"
+                                  th:text="${car.available} ? 'Available' : 'Unavailable'">Available</span>
+                        </td>
+                        <td>
+                            <div class="actions-inline">
+                                <a th:href="@{/admin/cars/{id}/edit(id=${car.id})}" class="btn btn-outline btn-sm">Edit</a>
+                                <form th:action="@{/admin/cars/{id}/toggle(id=${car.id})}" method="post">
+                                    <button type="submit" class="btn btn-sm"
+                                            th:classappend="${car.available} ? ' btn-outline' : ' btn-success'"
+                                            th:text="${car.available} ? 'Pause' : 'Enable'">Pause</button>
+                                </form>
+                                <form th:action="@{/admin/cars/{id}/delete(id=${car.id})}" method="post"
+                                      data-confirm="Delete this vehicle from the fleet?">
+                                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

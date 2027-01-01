@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Admin Login')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="auth-wrapper">
+    <div class="auth-card admin-theme">
+        <div class="auth-header">
+            <span class="badge badge-neutral">Restricted Portal</span>
+            <h1>Admin Sign In</h1>
+            <p>Manage Easy Riders fleet, customers, and car bookings</p>
+        </div>
+
+        <div th:if="${param.error}" class="alert alert-danger">Invalid admin email or password.</div>
+        <div th:if="${param.notadmin}" class="alert alert-danger">That account does not have Admin privileges. Please use an admin login.</div>
+
+        <form th:action="@{/authenticate}" method="post">
+            <input type="hidden" name="portal" value="admin"/>
+            <div class="form-group">
+                <label class="form-label" for="adminEmail">Admin Email</label>
+                <input id="adminEmail" name="email" type="email" class="form-control" placeholder="admin@easyriders.com" required autofocus/>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="adminPassword">Password</label>
+                <input id="adminPassword" name="password" type="password" class="form-control" placeholder="Enter admin password" required/>
+            </div>
+            <button type="submit" class="btn btn-dark btn-lg btn-block">Sign In to Admin Dashboard</button>
+        </form>
+
+        
+
+        <div class="auth-footer">
+            Looking to rent a car? <a th:href="@{/login}">Customer Login</a>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

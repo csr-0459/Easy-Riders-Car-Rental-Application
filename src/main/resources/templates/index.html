@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Home')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main>
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <span class="hero-pill">Premium Self-Drive Rentals</span>
+                <h1>Hit the Road Fast with <span>Easy Riders</span></h1>
+                <p>Choose from SUVs, executive sedans, electric rides, and weekend convertibles. Transparent daily pricing, instant booking confirmation, and conflict-free date reservations.</p>
+
+                <div class="hero-actions">
+                    <a th:href="@{/cars}" class="btn btn-primary btn-lg">Explore Available Cars</a>
+                    <a th:href="@{/register}" class="btn btn-outline-light btn-lg">Create Free Account</a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <strong th:text="${totalCars}">8</strong>
+                        <span>Total Vehicles</span>
+                    </div>
+                    <div class="hero-stat">
+                        <strong th:text="${availableCars}">8</strong>
+                        <span>Ready to Drive</span>
+                    </div>
+                    <div class="hero-stat">
+                        <strong>24/7</strong>
+                        <span>Easy Support</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-search-card">
+                <h3>Find Your Next Ride</h3>
+                <p class="sub">Filter by dates, city hub, or vehicle category.</p>
+                <form th:action="@{/cars}" method="get">
+                    <div class="form-group">
+                        <label class="form-label" for="heroKeyword">Brand, Model or Hub</label>
+                        <input id="heroKeyword" name="keyword" class="form-control" placeholder="e.g. Tesla, SUV, Airport"/>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="heroCategory">Category</label>
+                        <select id="heroCategory" name="category" class="form-control">
+                            <option value="">All Categories</option>
+                            <option th:each="cat : ${categories}" th:value="${cat}" th:text="${cat}">SUV</option>
+                        </select>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label" for="heroStart">Pickup Date</label>
+                            <input id="heroStart" type="date" name="startDate" class="form-control"/>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="heroEnd">Return Date</label>
+                            <input id="heroEnd" type="date" name="endDate" class="form-control"/>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-dark btn-block">Search Available Cars</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <h2>Featured Fleet</h2>
+                    <p>Hand-picked vehicles ready for immediate booking.</p>
+                </div>
+                <a th:href="@{/cars}" class="btn btn-outline">View All Cars →</a>
+            </div>
+
+            <div class="car-grid">
+                <article class="car-card" th:each="car : ${featuredCars}">
+                    <div class="car-image-wrap">
+                        <img th:src="${car.imageUrl}" th:alt="${car.displayName}"/>
+                        <span class="car-badge-top badge"
+                              th:classappend="${car.available} ? ' badge-available' : ' badge-unavailable'"
+                              th:text="${car.available} ? 'Available' : 'Unavailable'">Available</span>
+                    </div>
+                    <div class="car-body">
+                        <span class="car-category" th:text="${car.category}">SUV</span>
+                        <h3 class="car-title" th:text="${car.brand + ' ' + car.model}">Toyota Fortuner</h3>
+                        <p class="cell-secondary" th:text="${car.year + ' · ' + car.location}">2024 · Downtown Hub</p>
+                        <div class="car-meta">
+                            <span class="spec-chip" th:text="${car.transmission}">Automatic</span>
+                            <span class="spec-chip" th:text="${car.fuelType}">Petrol</span>
+                            <span class="spec-chip" th:text="${car.seats + ' Seats'}">5 Seats</span>
+                        </div>
+                        <div class="car-footer">
+                            <div class="price-tag">
+                                <strong th:text="'$' + ${car.pricePerDay}">$68.00</strong>
+                                <span>/ day</span>
+                            </div>
+                            <a th:href="@{/cars/{id}(id=${car.id})}" class="btn btn-primary btn-sm">View &amp; Book</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="padding-top: 10px;">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <h2>How Easy Riders Works</h2>
+                    <p>Reserve a car in three simple steps.</p>
+                </div>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-num">1</div>
+                    <h3>Register Your Account</h3>
+                    <p>Create your customer profile with your driving license and contact details in under a minute.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">2</div>
+                    <h3>Pick a Car &amp; Dates</h3>
+                    <p>Browse real-time availability, compare specs, and get instant price estimates for your trip dates.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">3</div>
+                    <h3>Confirm &amp; Hit the Road</h3>
+                    <p>Receive an instant booking reference, track your reservations, or manage trips from My Bookings.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

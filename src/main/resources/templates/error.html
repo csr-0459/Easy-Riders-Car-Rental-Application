@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Notice')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="auth-wrapper">
+    <div class="auth-card" style="text-align:center;">
+        <span class="badge badge-cancelled" th:text="${status != null ? 'HTTP ' + status : 'Error'}">Error</span>
+        <h1 style="margin-top:14px;" th:text="${error != null ? error : 'Something went wrong'}">Error</h1>
+        <p style="color:#64748b; margin:10px 0 24px;" th:text="${message != null ? message : 'Please return to the homepage and try again.'}">Message</p>
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+            <a th:href="@{/}" class="btn btn-primary">Go Home</a>
+            <a th:href="@{/cars}" class="btn btn-outline">Browse Cars</a>
+            <a th:href="@{/admin/login}" class="btn btn-dark">Admin Login</a>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

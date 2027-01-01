@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#052e2b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="340" fill="url(#bg)"/>
+  <circle cx="520" cy="90" r="130" fill="#10b981" opacity="0.18"/>
+  <ellipse cx="320" cy="272" rx="224" ry="16" fill="#020617" opacity="0.55"/>
+  <path d="M100 220 L114 176 C122 158 140 150 170 146 L232 142 L286 104 C304 92 332 88 364 90 L432 96 C460 100 484 118 504 146 L534 166 C546 174 550 190 548 210 L542 228 L100 228 Z" fill="url(#body)"/>
+  <path d="M248 142 L292 110 C306 102 326 100 356 102 L422 106 C446 108 466 122 482 146 Z" fill="#0f172a" opacity="0.88"/>
+  <path d="M112 204 L540 202" stroke="#a7f3d0" stroke-width="3" opacity="0.75"/>
+  <rect x="102" y="182" width="28" height="9" rx="4" fill="#d1fae5"/>
+  <rect x="526" y="176" width="22" height="10" rx="4" fill="#ef4444"/>
+  <!-- Bolt icon -->
+  <path d="M565 40 L552 64 L564 64 L556 84 L578 56 L565 56 Z" fill="#34d399" opacity="0.9"/>
+  <circle cx="200" cy="232" r="39" fill="#0f172a"/>
+  <circle cx="200" cy="232" r="22" fill="#d1fae5"/>
+  <circle cx="200" cy="232" r="9" fill="#065f46"/>
+  <circle cx="456" cy="232" r="39" fill="#0f172a"/>
+  <circle cx="456" cy="232" r="22" fill="#d1fae5"/>
+  <circle cx="456" cy="232" r="9" fill="#065f46"/>
+  <text x="32" y="46" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#34d399">EASY RIDERS · ELECTRIC</text>
+</svg>

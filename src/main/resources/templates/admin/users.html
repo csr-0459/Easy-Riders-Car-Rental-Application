@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Customers')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main>
+    <section class="page-header">
+        <div class="container">
+            <div class="page-header-inner">
+                <div>
+                    <h1>Registered Customers</h1>
+                    <p>View all customer accounts registered on Easy Riders and their booking counts.</p>
+                </div>
+                <span class="badge badge-neutral" th:text="${customers.size() + ' customer(s)'}">0 customers</span>
+            </div>
+            <div class="admin-subnav">
+                <a th:href="@{/admin/dashboard}" class="btn btn-outline btn-sm">Overview</a>
+                <a th:href="@{/admin/bookings}" class="btn btn-outline btn-sm">All Bookings &amp; Renters</a>
+                <a th:href="@{/admin/cars}" class="btn btn-outline btn-sm">Manage Cars</a>
+                <a th:href="@{/admin/users}" class="btn btn-dark btn-sm">Registered Customers</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="container" style="padding-top: 24px;">
+        <div class="card">
+            <div class="table-wrap" th:if="${!customers.isEmpty()}">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Customer</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Driving License</th>
+                        <th>Joined</th>
+                        <th>Total Bookings</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="customer : ${customers}">
+                        <td class="cell-primary" th:text="${customer.fullName}">Name</td>
+                        <td th:text="${customer.email}">Email</td>
+                        <td th:text="${customer.phone}">Phone</td>
+                        <td th:text="${customer.licenseNumber}">License</td>
+                        <td th:text="${#temporals.format(customer.createdAt, 'dd MMM yyyy')}">Date</td>
+                        <td>
+                            <a th:href="@{/admin/bookings(keyword=${customer.email})}" class="badge badge-neutral"
+                               th:text="${(bookingCounts.get(customer.id) != null ? bookingCounts.get(customer.id) : 0) + ' booking(s)'}">0 bookings</a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="empty-state" th:if="${customers.isEmpty()}">
+                <h3>No customers registered yet</h3>
+                <p>New customer registrations will appear here automatically.</p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
