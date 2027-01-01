@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e3a5f"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="340" fill="url(#bg)"/>
+  <circle cx="540" cy="60" r="120" fill="#f97316" opacity="0.14"/>
+  <ellipse cx="320" cy="272" rx="225" ry="18" fill="#020617" opacity="0.55"/>
+  <!-- SUV silhouette -->
+  <path d="M108 212 L116 164 C120 148 134 140 156 138 L224 134 L268 96 C278 88 292 84 312 84 L452 86 C474 86 490 96 502 120 L516 146 L532 162 C540 170 544 184 542 204 L538 228 L108 228 Z" fill="url(#body)"/>
+  <!-- Roof & pillars -->
+  <path d="M244 136 L278 102 C286 96 298 94 314 94 L374 94 L374 136 Z" fill="#0f172a" opacity="0.88"/>
+  <path d="M388 94 L448 96 C464 96 476 104 486 122 L496 138 L388 136 Z" fill="#0f172a" opacity="0.88"/>
+  <!-- Accent stripe -->
+  <path d="M116 196 L538 196" stroke="#f97316" stroke-width="4" opacity="0.85"/>
+  <!-- Headlight & taillight -->
+  <rect x="108" y="168" width="22" height="14" rx="5" fill="#fef08a"/>
+  <rect x="520" y="168" width="22" height="12" rx="4" fill="#ef4444"/>
+  <!-- Door handle -->
+  <rect x="336" y="156" width="24" height="5" rx="2.5" fill="#475569"/>
+  <rect x="434" y="156" width="24" height="5" rx="2.5" fill="#475569"/>
+  <!-- Wheels -->
+  <circle cx="204" cy="232" r="42" fill="#0f172a"/>
+  <circle cx="204" cy="232" r="24" fill="#cbd5e1"/>
+  <circle cx="204" cy="232" r="10" fill="#334155"/>
+  <circle cx="450" cy="232" r="42" fill="#0f172a"/>
+  <circle cx="450" cy="232" r="24" fill="#cbd5e1"/>
+  <circle cx="450" cy="232" r="10" fill="#334155"/>
+  <text x="32" y="46" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#fb923c">EASY RIDERS · SUV</text>
+</svg>

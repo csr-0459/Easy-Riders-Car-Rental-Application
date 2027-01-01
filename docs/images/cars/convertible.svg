@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#431407"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="340" fill="url(#bg)"/>
+  <circle cx="520" cy="60" r="140" fill="#fb923c" opacity="0.22"/>
+  <ellipse cx="320" cy="272" rx="228" ry="15" fill="#020617" opacity="0.58"/>
+  <!-- Seats silhouette -->
+  <path d="M352 140 L372 118 L384 120 L376 156 Z" fill="#1e293b"/>
+  <path d="M402 142 L416 124 L428 126 L422 156 Z" fill="#1e293b"/>
+  <!-- Windshield -->
+  <path d="M248 152 L288 110 L298 114 L268 154 Z" fill="#bae6fd" opacity="0.88"/>
+  <!-- Body -->
+  <path d="M96 220 L108 184 C118 166 138 156 174 152 L286 150 L446 152 C486 154 516 164 538 180 L548 206 L542 228 L96 228 Z" fill="url(#body)"/>
+  <path d="M108 204 L544 202" stroke="#fed7aa" stroke-width="3" opacity="0.8"/>
+  <rect x="98" y="182" width="24" height="10" rx="4" fill="#fef08a"/>
+  <rect x="528" y="180" width="20" height="10" rx="4" fill="#dc2626"/>
+  <circle cx="196" cy="232" r="39" fill="#0f172a"/>
+  <circle cx="196" cy="232" r="22" fill="#f8fafc"/>
+  <circle cx="196" cy="232" r="9" fill="#431407"/>
+  <circle cx="454" cy="232" r="39" fill="#0f172a"/>
+  <circle cx="454" cy="232" r="22" fill="#f8fafc"/>
+  <circle cx="454" cy="232" r="9" fill="#431407"/>
+  <text x="32" y="46" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#fdba74">EASY RIDERS · CONVERTIBLE</text>
+</svg>

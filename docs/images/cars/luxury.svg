@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#18181b"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="340" fill="url(#bg)"/>
+  <circle cx="520" cy="70" r="140" fill="#f59e0b" opacity="0.14"/>
+  <ellipse cx="320" cy="272" rx="236" ry="16" fill="#000000" opacity="0.65"/>
+  <path d="M90 222 L102 184 C110 166 130 156 164 152 L236 146 L292 108 C308 98 332 94 368 94 L438 96 C468 98 492 114 514 146 L544 166 C554 174 558 190 556 210 L550 228 L90 228 Z" fill="url(#body)"/>
+  <path d="M250 146 L296 116 C310 106 328 104 354 104 L384 104 L384 146 Z" fill="#09090b" opacity="0.9"/>
+  <path d="M398 104 L438 106 C458 108 476 120 494 146 L398 146 Z" fill="#09090b" opacity="0.9"/>
+  <path d="M104 202 L550 200" stroke="#fef3c7" stroke-width="3" opacity="0.65"/>
+  <rect x="92" y="182" width="26" height="10" rx="4" fill="#fef9c3"/>
+  <rect x="534" y="178" width="22" height="10" rx="4" fill="#ef4444"/>
+  <circle cx="194" cy="232" r="40" fill="#09090b"/>
+  <circle cx="194" cy="232" r="24" fill="#f59e0b"/>
+  <circle cx="194" cy="232" r="11" fill="#18181b"/>
+  <circle cx="464" cy="232" r="40" fill="#09090b"/>
+  <circle cx="464" cy="232" r="24" fill="#f59e0b"/>
+  <circle cx="464" cy="232" r="11" fill="#18181b"/>
+  <text x="32" y="46" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#fbbf24">EASY RIDERS · LUXURY</text>
+</svg>

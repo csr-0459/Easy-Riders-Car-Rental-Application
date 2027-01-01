@@ -1,8 +1,11 @@
 # 🚗 Easy Riders — Car Rental Management System
 
 ![CI](https://github.com/csr-0459/Easy-Riders-Car-Rental-Application/actions/workflows/ci.yml/badge.svg)
+[![Live Preview](https://img.shields.io/badge/Live%20Preview-GitHub%20Pages-f97316)](https://csr-0459.github.io/Easy-Riders-Car-Rental-Application/)
 
 A full-stack **Car Rental Service** web application built with **Java 21, Spring Boot 3.5, Spring Security 6, Spring Data JPA (Hibernate), Thymeleaf, and H2 / MySQL**.
+
+> **Live Interactive Preview:** [https://csr-0459.github.io/Easy-Riders-Car-Rental-Application/](https://csr-0459.github.io/Easy-Riders-Car-Rental-Application/) *(runs the frontend showcase from `/docs` using browser storage; run the Spring Boot backend locally or via Docker for full server + H2/MySQL persistence).*
 
 Customers can register accounts, browse and filter the vehicle fleet, check real-time date availability, book cars with live price calculation, and manage their reservations. Admins have a dedicated login portal and dashboard to manage the fleet, inspect registered customers, and see **exactly which user has booked each car**.
 
@@ -85,7 +88,14 @@ Configure your credentials using environment variables (see `.env.example`) or `
 mvn spring-boot:run -Dspring-boot.run.arguments="--spring.profiles.active=mysql"
 ```
 
-### 3. Run Automated Tests
+### 3. Deploy the Real Spring Boot Backend with Docker
+GitHub Pages only serves static files (`docs/`), so to host the live Java + Spring Boot server with a real database, deploy the included `Dockerfile` on **Render**, **Railway**, or **Koyeb**:
+```bash
+docker build -t easy-riders .
+docker run -p 8080:8080 easy-riders
+```
+
+### 4. Run Automated Tests
 ```bash
 mvn test
 ```
@@ -96,6 +106,8 @@ mvn test
 
 ```text
 .github/workflows/ci.yml   # Automated GitHub Actions build & test CI
+Dockerfile                 # Multi-stage build for cloud deployment (Render/Railway/Koyeb)
+docs/                      # Interactive GitHub Pages preview (set Pages source to /docs)
 database/
 ├── README.md              # Database setup & maintenance guide (H2 & MySQL)
 ├── schema-mysql.sql       # Version-controlled MySQL DDL schema
